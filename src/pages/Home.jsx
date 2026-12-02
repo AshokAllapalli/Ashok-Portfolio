@@ -266,7 +266,7 @@ export default function Hero() {
                 </a>
 
                 <a
-                  href="https://resources.workindia.in/candidate-own-resume/cf2e6f0a-80ee-4e3a-987d-5bb3e5e0e806-ASHOK_ALLAPALLI.pdf"   // put your CV file in public folder
+                  href="https://resources.workindia.in/candidate-own-resume/6f61235b-46db-451b-b84f-c514d0165ad1-ASHOK%20ALLAPALLI%20(1).pdf"   // put your CV file in public folder
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative inline-flex items-center justify-center gap-3 bg-white text-blue-600 px-8 py-4 rounded-xl font-bold border-2 border-blue-600 hover:bg-blue-50 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
