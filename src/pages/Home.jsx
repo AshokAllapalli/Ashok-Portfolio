@@ -214,6 +214,10 @@ export default function Hero() {
                   <Monitor className="w-5 h-5" />
                   <span className="font-semibold">Frontend Developer</span>
                 </div>
+                <div className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-orange-50 to-orange-100/50 text-orange-700 rounded-xl border border-orange-200 hover:border-orange-300 hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg">
+                  <Monitor className="w-5 h-5" />
+                  <span className="font-semibold">Web Developer</span>
+                </div>
 
                 {/* Backend Developer */}
                 <div className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-green-50 to-green-100/50 text-green-700 rounded-xl border border-green-200 hover:border-green-300 hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg">

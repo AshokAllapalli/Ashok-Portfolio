@@ -1,11 +1,17 @@
 // src/contact.jsx
 
 import React, { useState } from "react";
-import { Send, CheckCircle2, Mail, Phone, MapPin, ArrowUpRight, Loader2 } from "lucide-react";
+import { Send, CheckCircle2, Mail, MapPin, ArrowUpRight, Loader2, AlertCircle } from "lucide-react";
 
 const ACCENT = "#3c4cfa";
 const ACCENT_SOFT = "#EEF0FF";
 const INK = "#14161F";
+
+// FormSubmit AJAX endpoint (stays on your site, returns JSON).
+// After you activate the form, replace the email with the random alias
+// FormSubmit gives you, e.g. "https://formsubmit.co/ajax/a1b2c3d4e5..."
+// so your email address is not exposed in the page source.
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/ashokallapalli790@gmail.com";
 
 function FloatingField({ label, name, type = "text", required, textarea, rows }) {
   const [focused, setFocused] = useState(false);
@@ -57,13 +63,42 @@ function FloatingField({ label, name, type = "text", required, textarea, rows })
 }
 
 function Contact() {
-  const [status, setStatus] = useState("idle"); // idle | sending | sent
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [errorMsg, setErrorMsg] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
+    e.preventDefault(); // stay on the page; we send with fetch
+    if (status === "sending") return;
+
+    const data = new FormData(e.currentTarget);
+
+    // Honeypot: real visitors never fill this hidden field, bots do.
+    if (data.get("_honey")) return;
+
     setStatus("sending");
-    // formsubmit.co handles the actual network request via native form POST.
-    // We just intercept locally to drive the UI state before the browser navigates.
-    setTimeout(() => setStatus("sent"), 600);
+    setErrorMsg("");
+
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+      });
+      const json = await res.json().catch(() => ({}));
+
+      if (res.ok && (json.success === true || json.success === "true")) {
+        setStatus("sent");
+      } else {
+        throw new Error(json.message || "The message could not be sent.");
+      }
+    } catch (err) {
+      setErrorMsg(
+        err?.message && err.message !== "Failed to fetch"
+          ? err.message
+          : "Network problem. Please check your connection and try again, or email me directly."
+      );
+      setStatus("error");
+    }
   };
 
   return (
@@ -148,23 +183,36 @@ function Contact() {
                     <CheckCircle2 className="w-7 h-7" style={{ color: ACCENT }} />
                   </div>
                   <h3 className="text-xl font-semibold text-[#14161F] mb-2">Message sent</h3>
-                  <p className="text-[#5B5D6B] text-sm max-w-xs">
+                  <p className="text-[#5B5D6B] text-sm max-w-xs mb-6">
                     Thanks for reaching out — I'll reply to your email shortly.
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => setStatus("idle")}
+                    className="text-sm font-medium hover:opacity-80 transition-opacity"
+                    style={{ color: ACCENT }}
+                  >
+                    Send another message
+                  </button>
                 </div>
               ) : (
-                <form
-                  action="https://formsubmit.co/ashokgowd34@gmail.com"
-                  method="POST"
-                  onSubmit={handleSubmit}
-                  className="space-y-4"
-                >
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* FormSubmit options (read from the FormData we send) */}
                   <input type="hidden" name="_captcha" value="false" />
                   <input type="hidden" name="_template" value="table" />
+                  <input type="hidden" name="_subject" value="New message from your portfolio" />
                   <input
                     type="hidden"
                     name="_autoresponse"
                     value="Thank you! I have received your message."
+                  />
+                  {/* Honeypot: hidden from people, bots fill it in */}
+                  <input
+                    type="text"
+                    name="_honey"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    style={{ display: "none" }}
                   />
 
                   <div className="grid sm:grid-cols-2 gap-4">
@@ -174,6 +222,16 @@ function Contact() {
 
                   <FloatingField label="Phone (optional)" name="phone" type="tel" />
                   <FloatingField label="Tell me about your project" name="message" textarea rows={5} required />
+
+                  {status === "error" && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                    >
+                      <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                      <span>{errorMsg}</span>
+                    </div>
+                  )}
 
                   <button
                     type="submit"

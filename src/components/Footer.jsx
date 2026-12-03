@@ -84,7 +84,7 @@ function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-gray-300 group">
                 <MapPin className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
-                <span>Anantapur District, Andhra Pradesh</span>
+                <span>Bengaluru, Karnataka</span>
               </li>
               <li className="flex items-center gap-3 text-gray-300 group">
                 <Phone className="w-5 h-5 text-blue-400 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
@@ -125,13 +125,9 @@ function Footer() {
         <div className="max-w-7xl mx-auto px-6 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-gray-400 text-sm">
-              © {new Date().getFullYear()} MyPortfolio. All Rights Reserved.
+              © {new Date().getFullYear()} Ashok Allapalli. All Rights Reserved.
             </p>
-            <div className="flex gap-6 text-sm text-gray-400">
-              <a href="#" className="hover:text-blue-400 transition-colors duration-300">Privacy Policy</a>
-              <a href="#" className="hover:text-blue-400 transition-colors duration-300">Terms of Service</a>
-              <a href="#" className="hover:text-blue-400 transition-colors duration-300">Cookie Policy</a>
-            </div>
+           
           </div>
         </div>
       </div>

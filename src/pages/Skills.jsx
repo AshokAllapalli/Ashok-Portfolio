@@ -124,7 +124,7 @@ export default function Skills() {
 
   const stats = [
     { label: 'Technologies', value: '12+', icon: <Code2 className="w-6 h-6" /> },
-    { label: 'Years Experience', value: '2', icon: <TrendingUp className="w-6 h-6" /> },
+    { label: 'Years Experience', value: '2+', icon: <TrendingUp className="w-6 h-6" /> },
     { label: 'Projects Built', value: '5+', icon: <Sparkles className="w-6 h-6" /> }
   ];
 

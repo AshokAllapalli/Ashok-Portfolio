@@ -1,3 +1,4 @@
+//  src/pages/Projects.jsx
 import React, { useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import {
@@ -11,7 +12,11 @@ import {
   Megaphone,
   Briefcase,
   Users2,
-  Link2
+  Link2,
+  Package,
+  Car,
+  Sprout,
+  ShoppingCart
 } from 'lucide-react';
 
 function Projects() {
@@ -59,7 +64,7 @@ const projects = [
     description:
       "Business website for managing and showcasing client-facing services and solutions.",
     technologies: ["React", "Express", "Node.js"],
-    link: "#",
+    link: "https://clienthubsolution.com/",
     image: "/projects/CHS.png",
     icon: <Users2 className="w-7 h-7" />,
   },
@@ -69,7 +74,7 @@ const projects = [
     description:
       "Corporate business website presenting services, offerings, and company information.",
     technologies: ["React", "Tailwind CSS", "Node.js"],
-    link: "#",
+    link: "https://ibsoln.com/",
     image: "/projects/ibs.png",
     icon: <Briefcase className="w-7 h-7" />,
   },
@@ -79,7 +84,7 @@ const projects = [
     description:
       "Lead generation business website designed to capture and manage incoming enquiries.",
     technologies: ["React", "Node.js", "REST API"],
-    link: "#",
+    link: "https://www.worldconnectleads.com/",
     image: "/projects/wcl.png",
     icon: <Link2 className="w-7 h-7" />,
   },
@@ -89,8 +94,8 @@ const projects = [
     description:
       "Responsive business website for a restaurant with menu showcase and online enquiry features.",
     technologies: ["React", "Vite", "Tailwind CSS"],
-    link: "#",
-    image: "", // Change if you have a restaurant image
+    link: "https://www.restaurantsbilling.com/",
+    image: "/projects/restaurent.png", // Change if you have a restaurant image
     icon: <UtensilsCrossed className="w-7 h-7" />,
   },
   {
@@ -99,20 +104,50 @@ const projects = [
     description:
       "Business website for a hospital featuring departments, doctor listings, and appointment enquiries.",
     technologies: ["React", "HTML5", "CSS3"],
-    link: "#",
-    image: "",
+    link: "https://healthcare-t5hc.onrender.com",
+    image: "/projects/helthCare.png", // Change if you have a hospital image
     icon: <HeartPulse className="w-7 h-7" />,
   },
-  
+
   {
-    id: 6,
-    title: "Email Campaign Marketing",
+    id: 10,
+    title: "MotorDesk Spare Parts",
     description:
-      "Marketing website built for running and showcasing email campaign services for clients.",
-    technologies: ["React", "Node.js", "SendGrid"],
-    link: "https://abaccomarketing.onrender.com",
-    image: "",
-    icon: <Megaphone className="w-7 h-7" />,
+      "Spare parts ERP and marketplace for car and bike parts shops, covering inventory, sales, and online listings.",
+    technologies: ["React", "Node.js", "Express", "MySQL"],
+    link: "https://motordesk-spareparts.onrender.com/",
+    image: "/projects/spare-parts.png", // e.g. "/projects/motordesk-spareparts.png"
+    icon: <Package className="w-7 h-7" />,
+  },
+  {
+    id: 11,
+    title: "VehicleHub",
+    description:
+      "Vehicle management web platform for handling vehicle listings, records, and day-to-day operations.",
+    technologies: ["React", "Node.js", "Express"],
+    link: "https://vehiclehub-n17h.onrender.com/",
+    image: "/projects/vehicleHub.png", // e.g. "/projects/vehiclehub.png"
+    icon: <Car className="w-7 h-7" />,
+  },
+  {
+    id: 12,
+    title: "KisanVani",
+    description:
+      "Farm-to-market platform connecting farmers, mandis, shopkeepers, and drivers with billing, procurement, wholesale trade, and transport tracking.",
+    technologies: ["React", "Node.js", "Express", "PostgreSQL"],
+    link: "https://kisanvani-03zg.onrender.com/",
+    image: "/projects/kisanvani.png", // e.g. "/projects/kisanvani.png"
+    icon: <Sprout className="w-7 h-7" />,
+  },
+  {
+    id: 13,
+    title: "Supermarket Billing",
+    description:
+      "Grocery point-of-sale and back-office system with fast billing, product management, and sales reporting.",
+    technologies: ["React", "Node.js", "Prisma", "PostgreSQL"],
+    link: "https://www.supermarketbilling.com/",
+    image: "/projects/suparmarket.png", // e.g. "/projects/supermarket-billing.png"
+    icon: <ShoppingCart className="w-7 h-7" />,
   },
 ];
 
